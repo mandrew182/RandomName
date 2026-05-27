@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Сімейна Гра">
+  <meta name="theme-color" content="#0f0c29">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Сімейна Гра</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SETUP SCREEN -->
+  <div id="setup-screen" class="screen active">
+    <h1 class="title">🎮 Сімейна Гра</h1>
+    <p class="subtitle">Додайте гравців щоб розпочати</p>
+
+    <div id="players-list" class="players-list"></div>
+
+    <div class="add-row">
+      <input id="player-input" type="text" placeholder="Ім'я гравця…"
+        maxlength="20" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button id="add-btn" class="add-btn" aria-label="Додати">+</button>
+    </div>
+
+    <div class="setup-footer">
+      <button id="start-btn" class="btn-primary" disabled>Розпочати гру</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+
+    <!-- Waiting -->
+    <div id="waiting-phase" class="phase">
+      <p id="round-title" class="round-title"></p>
+      <div id="chip-list" class="chip-list"></div>
+      <div class="phase-actions">
+        <button id="round-btn" class="btn-primary">▶ Запустити раунд</button>
+        <button id="back-btn" class="btn-link">← Редагувати гравців</button>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div id="countdown-phase" class="phase phase-center hidden">
+      <div id="count-num" class="count-num"></div>
+    </div>
+
+    <!-- Reveal -->
+    <div id="reveal-phase" class="phase hidden">
+      <p class="phase-hint">Виконує завдання цього раунду:</p>
+      <div id="reveal-name" class="reveal-name"></div>
+      <p class="elim-hint">Хто програв цей раунд?</p>
+      <div id="elim-list" class="elim-list"></div>
+    </div>
+
+    <!-- Winner -->
+    <div id="winner-phase" class="phase phase-center hidden">
+      <div class="winner-wrap">
+        <div class="trophy">🏆</div>
+        <p class="winner-label">Переможець!</p>
+        <div id="winner-name" class="winner-name"></div>
+        <button id="again-btn" class="btn-primary">Грати знову</button>
+        <button id="edit-btn" class="btn-secondary">Редагувати гравців</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- iOS install hint (hidden when standalone) -->
+  <div id="install-hint" class="install-hint hidden">
+    Додайте на головний екран: натисніть <strong>⎙</strong> → «На головний екран»
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

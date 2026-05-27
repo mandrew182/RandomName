@@ -1,0 +1,19 @@
+{
+  "name": "Сімейна Гра",
+  "short_name": "Гра",
+  "description": "Сімейна гра з відліком та рандомним вибором гравця",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0c29",
+  "theme_color": "#0f0c29",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
